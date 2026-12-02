@@ -23,7 +23,7 @@ npm start       # Express sirve dist/ + /api en http://localhost:4000
 
 ## Configuración
 
-`.env` (no se commitea, ver `.env.example`):
+`.env` (no se commitea):
 
 ```
 AIO_USERNAME=...
@@ -32,6 +32,25 @@ PORT=4000
 ```
 
 La AIO key vive solo en el servidor: el frontend consume `/api/*`, nunca llama a Adafruit directamente.
+
+## GitHub Pages (hosting estático)
+
+El repo incluye `.github/workflows/deploy.yml` que compila el frontend y lo
+publica en Pages en cada push a `main`.
+
+1. Repo → **Settings → Pages → Source: "GitHub Actions"**
+2. Push a `main` — la app queda en `https://<usuario>.github.io/beengineerdash/`
+
+En modo estático no hay servidor: el frontend detecta que `/api` no responde
+y habla directo con Adafruit IO (`client/src/api.js`). Dos caminos para la key:
+
+- **Recomendado — feeds públicos**: marca los feeds como públicos en Adafruit
+  IO y el sitio funciona sin clave alguna (lectura solamente).
+- **Feeds privados**: la página muestra una pantalla de conexión; cada visitante
+  pega su AIO key y se guarda solo en su `localStorage`. Alternativamente puedes
+  hornearla en el bundle con un repo secret `AIO_KEY` + `VITE_AIO_KEY: ${{ secrets.AIO_KEY }}`
+  en el workflow — **ojo**: quedaría visible en el JS público y la key de Adafruit
+  es de lectura **y escritura**.
 
 ## Estructura
 

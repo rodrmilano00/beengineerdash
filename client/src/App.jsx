@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { getFeeds } from './api.js';
+import { getFeeds, isDirect, setAioKey } from './api.js';
 import { FEED_ORDER } from './feedMeta.js';
 import Rail from './components/Rail.jsx';
 import BeeMark from './components/BeeMark.jsx';
+import KeyGate from './components/KeyGate.jsx';
 import Overview from './views/Overview.jsx';
 import Sensores from './views/Sensores.jsx';
 import Alertas from './views/Alertas.jsx';
@@ -21,11 +22,18 @@ export default function App() {
   const [stamp, setStamp] = useState(new Date());
   const [refreshing, setRefreshing] = useState(false);
   const [now, setNow] = useState(Date.now());
+  const [needKey, setNeedKey] = useState(false);
 
   const load = useCallback((quiet = false) => {
     if (!quiet) setRefreshing(true);
     getFeeds()
       .then((rows) => {
+        // Direct mode on a private account answers 200 with an empty list —
+        // that means "show me a key", not "you have no feeds".
+        if (rows.length === 0 && isDirect()) {
+          setNeedKey(true);
+          return;
+        }
         const sorted = sortFeeds(rows);
         setFeeds(sorted);
         setSelected(
@@ -41,7 +49,10 @@ export default function App() {
         setNow(Date.now());
         setError(null);
       })
-      .catch((e) => setError(e.message))
+      .catch((e) => {
+        if ((e.status === 401 || e.status === 403) && isDirect()) setNeedKey(true);
+        else setError(e.message);
+      })
       .finally(() => setRefreshing(false));
   }, []);
 
@@ -73,6 +84,17 @@ export default function App() {
       </div>
       <Rail view={view} onNavigate={setView} onRefresh={refresh} />
       <main className="canvas">
+        {needKey ? (
+          <KeyGate
+            onSubmit={(k) => {
+              setAioKey(k);
+              setNeedKey(false);
+              setError(null);
+              load();
+            }}
+          />
+        ) : (
+          <>
         {view === 'colmena' && (
           <Overview
             feeds={feeds}
@@ -95,6 +117,8 @@ export default function App() {
               ? 'No hay conexión con el servidor local (server/index.js).'
               : `Error de la API: ${error}`}
           </p>
+        )}
+          </>
         )}
       </main>
     </div>
