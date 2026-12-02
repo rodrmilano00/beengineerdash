@@ -7,6 +7,7 @@ import KeyGate from './components/KeyGate.jsx';
 import Overview from './views/Overview.jsx';
 import Sensores from './views/Sensores.jsx';
 import Alertas from './views/Alertas.jsx';
+import Exportar from './views/Exportar.jsx';
 
 const sortFeeds = (feeds) =>
   [...feeds].sort(
@@ -111,6 +112,7 @@ export default function App() {
         )}
         {view === 'sensores' && <Sensores feeds={feeds} now={now} onOpenFeed={openFeed} />}
         {view === 'alertas' && <Alertas feeds={feeds} now={now} />}
+        {view === 'exportar' && <Exportar feeds={feeds} />}
         {error && (
           <p className="meta" role="alert" style={{ marginTop: 'var(--gap)' }}>
             {error === 'Failed to fetch'

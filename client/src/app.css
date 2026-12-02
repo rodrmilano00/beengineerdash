@@ -192,6 +192,14 @@ td .sub { display: block; font-size: var(--fs-small); color: var(--muted); }
 .keygate-form input:focus { outline: none; border-color: var(--accent); }
 .keygate-form input::placeholder { color: var(--muted); }
 
+/* ---------- export ---------- */
+.export-group { display: grid; gap: 8px; padding: 12px 0; }
+.export-group + .export-group { border-top: 1px solid var(--rule); }
+.codeblock { flex: 1; margin: 0; padding: 14px 16px; background: var(--ground); border-radius: var(--radius-card); font-family: var(--mono); font-size: var(--fs-small); line-height: 1.55; color: var(--text); overflow: auto; white-space: pre; min-height: 200px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:disabled:hover { border-color: transparent; }
+.btn.primary:disabled:hover { border-color: transparent; }
+
 /* ---------- phone ---------- */
 .phone-bar { display: none; }
 @media (max-width: 860px) {
