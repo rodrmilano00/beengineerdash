@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>beengineer — brand board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#171719; --surface:#131217; --raised:#212023;
+    --border:#222224; --rule:#1b1a1f; --control:#3a3a3e;
+    --text:#fff; --muted:#8a8c92; --accent:#f0b429;
+    --pill-positive-bg:#1b2828; --pill-positive-ink:#5fc39c;
+    --pill-negative-bg:#2c1a20; --pill-negative-ink:#e5566f;
+    --pill-warning-bg:#2a2416; --pill-warning-ink:#f0b429;
+    --pill-neutral-bg:#212023; --pill-neutral-ink:#bdbdc0;
+    --grid:#2b2b2f; --track:#2a2a2e;
+    --font:"Public Sans",sans-serif; --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:#0c0b0e;color:var(--text);font:13px/1.5 var(--font);
+       width:1600px;height:1200px;padding:26px;-webkit-font-smoothing:antialiased}
+  .num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  .board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+         gap:22px;height:100%}
+  .panel{background:var(--surface);border-radius:6px;padding:24px;position:relative;
+         box-shadow:0 12px 28px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden}
+  .label{position:absolute;top:14px;right:18px;font:11px var(--mono);color:var(--muted);letter-spacing:.08em}
+  .center{flex:1;display:grid;place-items:center;text-align:center}
+
+  /* 1 cover */
+  .wordmark{font-size:30px;font-weight:600;letter-spacing:-.01em;margin-top:22px}
+  .kicker{font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .kicker b{color:var(--accent);font-weight:500}
+
+  /* 2 construction */
+  .guides{stroke:var(--control);stroke-width:.6;stroke-dasharray:3 4;fill:none}
+  .dim{fill:var(--muted);font-size:1.1px;font-family:"JetBrains Mono",monospace}
+  .dim.acc{fill:var(--accent)}
+
+  /* 3 app fragment */
+  .mini-title{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+  .mini-title .p{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .mini-title h4{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .kpis{display:grid;grid-auto-flow:column;background:var(--raised);border-radius:6px;margin-bottom:14px}
+  .kpi{padding:10px 12px;text-align:left}
+  .kpi+.kpi{border-left:1px solid var(--border)}
+  .kpi .l{color:var(--muted);font-size:11px;position:relative;padding-bottom:5px;display:inline-block}
+  .kpi.sel .l{color:var(--text)}
+  .kpi.sel .l::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent)}
+  .kpi .v{font:500 14px var(--mono);margin-top:3px}
+  .kpi .v small{font-size:9px;color:var(--muted);margin-left:2px}
+
+  /* 4 tagline */
+  .tag{font-size:44px;font-weight:600;letter-spacing:-.01em;line-height:1.15;text-align:left}
+  .tag em{font-style:normal;color:var(--accent)}
+
+  /* 5 colour */
+  .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;align-content:center}
+  .chip{border-radius:4px;height:64px;display:flex;flex-direction:column;justify-content:flex-end;
+        padding:7px 9px;border:1px solid var(--border)}
+  .chip .n{font:500 10px var(--mono)}
+  .chip .h{font:9px var(--mono);color:var(--muted)}
+  .chip.dark .h{color:#6a6c72}
+  .chip.ink .n,.chip.ink .h{color:#171719}
+
+  /* 6 type */
+  .aa{font-size:120px;font-weight:600;line-height:1;letter-spacing:-.02em}
+  .spec{font-size:22px;font-weight:500;margin-top:6px}
+  .specrow{border-top:1px solid var(--rule);padding-top:12px;margin-top:14px}
+  .digits{font:400 20px var(--mono);display:block}
+  .specrow em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:6px}
+
+  /* 7 physical */
+  .field-card{background:var(--ground);border:1px solid var(--border);border-radius:6px;padding:18px;width:88%;margin:auto}
+  .fc-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:12px}
+  .fc-head .t{font-size:15px;font-weight:600}
+  .fc-head .s{font:10px var(--mono);color:var(--muted);margin-left:auto}
+  .fc-row{display:flex;justify-content:space-between;font:12px var(--mono);padding:7px 0;border-bottom:1px solid var(--rule)}
+  .fc-row:last-child{border:0}
+  .fc-row .m{color:var(--muted)}
+
+  /* 8 atmosphere */
+  .atm{position:absolute;inset:0}
+  .atm-cap{position:absolute;left:24px;bottom:20px;font:11px var(--mono);letter-spacing:.14em;
+           text-transform:uppercase;color:var(--muted)}
+  .atm-cap b{color:var(--accent);font-weight:500}
+
+  /* 9 system detail */
+  .sysrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sysrow+.sysrow{margin-top:18px;border-top:1px solid var(--rule);padding-top:18px}
+  .pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+        font-size:12px;font-weight:500;background:var(--pill-neutral-bg);color:var(--pill-neutral-ink)}
+  .pill.pos{background:var(--pill-positive-bg);color:var(--pill-positive-ink)}
+  .pill.neg{background:var(--pill-negative-bg);color:var(--pill-negative-ink)}
+  .pill.warn{background:var(--pill-warning-bg);color:var(--pill-warning-ink)}
+  .seg{display:inline-flex;border:1px solid var(--control);border-radius:999px;overflow:hidden}
+  .seg span{height:30px;display:grid;place-items:center;padding:0 14px;color:var(--muted);font-size:12px}
+  .seg span+span{border-left:1px solid var(--control)}
+  .seg span.on{color:var(--text);box-shadow:inset 0 -1px 0 var(--accent)}
+  .sel-demo{font-size:13px;color:var(--muted);position:relative;display:inline-block;padding-bottom:6px}
+  .sel-demo.on{color:var(--text)}
+  .sel-demo.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent)}
+  .sys-cap{font-size:11px;color:var(--muted);margin-left:auto}
+</style>
+</head>
+<body>
+<div class="board">
+
+  <!-- 1 · cover -->
+  <section class="panel">
+    <span class="label">01 / marca</span>
+    <div class="center"><div>
+      <svg width="96" height="96" viewBox="0 0 24 24" fill="none" style="margin:0 auto">
+        <path d="M12 2.4 20.35 7.2v9.6L12 21.6l-8.35-4.8V7.2z" stroke="#f0b429" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M12 8.4 14.8 10v3.2L12 14.8l-2.8-1.6V10z" fill="#f0b429"/>
+        <path d="M8.2 5.6 9.6 6.4v1.5L8.2 8.7 6.8 7.9V6.4z" fill="#f0b429" opacity=".55"/>
+        <path d="M15.8 5.6 17.2 6.4v1.5l-1.4.8-1.4-.8V6.4z" fill="#f0b429" opacity=".55"/>
+      </svg>
+      <div class="wordmark">beengineer</div>
+      <div class="kicker">telemetría <b>apícola</b></div>
+    </div></div>
+  </section>
+
+  <!-- 2 · construction -->
+  <section class="panel">
+    <span class="label">02 / construcción</span>
+    <div class="center">
+      <svg width="300" height="300" viewBox="-4 -4 32 32" fill="none">
+        <rect class="guides" x="3.65" y="2.4" width="16.7" height="19.2"/>
+        <line class="guides" x1="-2" y1="12" x2="26" y2="12"/>
+        <line class="guides" x1="12" y1="-2" x2="12" y2="26"/>
+        <line class="guides" x1="12" y1="12" x2="20.35" y2="7.2"/>
+        <line class="guides" x1="12" y1="12" x2="3.65" y2="16.8"/>
+        <circle class="guides" cx="12" cy="12" r="9.75"/>
+        <path d="M12 2.4 20.35 7.2v9.6L12 21.6l-8.35-4.8V7.2z" stroke="#f0b429" stroke-width=".9" stroke-linejoin="round"/>
+        <path d="M12 8.4 14.8 10v3.2L12 14.8l-2.8-1.6V10z" fill="#f0b429"/>
+        <path d="M8.2 5.6 9.6 6.4v1.5L8.2 8.7 6.8 7.9V6.4z" fill="#f0b429" opacity=".55"/>
+        <path d="M15.8 5.6 17.2 6.4v1.5l-1.4.8-1.4-.8V6.4z" fill="#f0b429" opacity=".55"/>
+        <text class="dim acc" x="21.6" y="6.2">trazo 1.4</text>
+        <text class="dim" x="13" y="1">flat-top</text>
+        <text class="dim" x="15.4" y="16.4">núcleo = dato vivo</text>
+        <text class="dim" x="1.2" y="23.6">r = 9.75u</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3 · digital application -->
+  <section class="panel">
+    <span class="label">03 / aplicación</span>
+    <div class="mini-title">
+      <div><div class="p">beengineer</div><h4>Colmena</h4></div>
+      <span class="kicker" style="margin:0">0 de 4 en línea</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="l">Temperatura</span><div class="v">27,2<small>°C</small></div></div>
+      <div class="kpi"><span class="l">Humedad</span><div class="v">47,0<small>%</small></div></div>
+      <div class="kpi"><span class="l">Peso</span><div class="v">0,000<small>kg</small></div></div>
+      <div class="kpi sel"><span class="l">Zumbido</span><div class="v">88,5<small>dB</small></div></div>
+    </div>
+    <svg viewBox="0 0 420 130" style="width:100%;flex:1" fill="none">
+      <line x1="0" y1="30" x2="420" y2="30" stroke="#2b2b2f"/>
+      <line x1="0" y1="65" x2="420" y2="65" stroke="#2b2b2f"/>
+      <line x1="0" y1="100" x2="420" y2="100" stroke="#2b2b2f"/>
+      <path d="M0 118 H210 L218 60 L226 78 L234 52 L242 70 L250 58 L258 74 L266 55 L274 68 L282 50 L290 64 L298 56 L306 66 L314 48 L322 60 L330 52 L338 40 L346 55 L354 36 L362 48 L370 30 L378 42 L386 26 L394 36 L402 22 L410 30" stroke="#f0b429" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="410" cy="30" r="3" fill="#f0b429"/>
+      <text x="336" y="16" fill="#f0b429" font-family="JetBrains Mono" font-size="11">88,5 dB</text>
+    </svg>
+  </section>
+
+  <!-- 4 · tagline -->
+  <section class="panel">
+    <span class="label">04 / esencia</span>
+    <div class="center" style="justify-items:start">
+      <p class="tag">Cada <em>celda</em>,<br>una señal.</p>
+    </div>
+  </section>
+
+  <!-- 5 · colour -->
+  <section class="panel">
+    <span class="label">05 / color</span>
+    <div class="sw">
+      <div class="chip" style="background:#f0b429;grid-column:span 4;height:76px"><span class="n" style="color:#171719">miel / accent</span><span class="h" style="color:#3d2f08">#f0b429</span></div>
+      <div class="chip dark" style="background:#131217"><span class="n">surface</span><span class="h">#131217</span></div>
+      <div class="chip dark" style="background:#171719"><span class="n">ground</span><span class="h">#171719</span></div>
+      <div class="chip dark" style="background:#212023"><span class="n">raised</span><span class="h">#212023</span></div>
+      <div class="chip dark" style="background:#3a3a3e"><span class="n">control</span><span class="h">#3a3a3e</span></div>
+      <div class="chip ink" style="background:#ffffff"><span class="n">tinta</span><span class="h">#ffffff</span></div>
+      <div class="chip dark" style="background:#8a8c92"><span class="n">muted</span><span class="h">#8a8c92</span></div>
+      <div class="chip dark" style="background:#44a282"><span class="n">en línea</span><span class="h">#44a282</span></div>
+      <div class="chip dark" style="background:#e5566f"><span class="n">crítica</span><span class="h">#e5566f</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · typography -->
+  <section class="panel">
+    <span class="label">06 / tipografía</span>
+    <div class="center" style="justify-items:start;text-align:left">
+      <div>
+        <div class="aa">Aa</div>
+        <div class="spec">Public Sans <span style="color:var(--muted);font-weight:400">— texto y títulos</span></div>
+        <div class="specrow"><span class="digits">88,5&nbsp;dB&nbsp;·&nbsp;27,2&nbsp;°C</span><em>JetBrains Mono — tabular-nums: las cifras apilan</em></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · physical -->
+  <section class="panel">
+    <span class="label">07 / tarjeta de campo</span>
+    <div class="center">
+      <div class="field-card">
+        <div class="fc-head">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.4 20.35 7.2v9.6L12 21.6l-8.35-4.8V7.2z" stroke="#f0b429" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M12 8.4 14.8 10v3.2L12 14.8l-2.8-1.6V10z" fill="#f0b429"/>
+          </svg>
+          <span class="t">COLMENA 01</span>
+          <span class="s">APIARIO NORTE</span>
+        </div>
+        <div class="fc-row"><span class="m">temperatura</span><span>33,8 °C</span></div>
+        <div class="fc-row"><span class="m">humedad</span><span>52 %</span></div>
+        <div class="fc-row"><span class="m">peso</span><span>41,320 kg</span></div>
+        <div class="fc-row"><span class="m">zumbido</span><span>64,2 dB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · atmosphere -->
+  <section class="panel">
+    <span class="label">08 / mundo visual</span>
+    <svg class="atm" viewBox="0 0 460 330" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <path id="hx" d="M0 -14 12.1 -7 12.1 7 0 14 -12.1 7 -12.1 -7 Z"/>
+      </defs>
+      <g stroke="#3a3a3e" stroke-width=".8" opacity=".8">
+        <use href="#hx" x="60" y="50"/><use href="#hx" x="90" y="35"/><use href="#hx" x="120" y="50"/>
+        <use href="#hx" x="150" y="35"/><use href="#hx" x="180" y="50"/><use href="#hx" x="210" y="35"/>
+        <use href="#hx" x="240" y="50"/><use href="#hx" x="270" y="35"/><use href="#hx" x="300" y="50"/>
+        <use href="#hx" x="330" y="35"/><use href="#hx" x="360" y="50"/><use href="#hx" x="390" y="35"/>
+        <use href="#hx" x="45" y="75"/><use href="#hx" x="75" y="90"/><use href="#hx" x="105" y="75"/>
+        <use href="#hx" x="135" y="90"/><use href="#hx" x="165" y="75"/><use href="#hx" x="195" y="90"/>
+        <use href="#hx" x="225" y="75"/><use href="#hx" x="255" y="90"/><use href="#hx" x="285" y="75"/>
+        <use href="#hx" x="315" y="90"/><use href="#hx" x="345" y="75"/><use href="#hx" x="375" y="90"/>
+        <use href="#hx" x="60" y="120"/><use href="#hx" x="90" y="105"/><use href="#hx" x="120" y="120"/>
+        <use href="#hx" x="150" y="105"/><use href="#hx" x="180" y="120"/><use href="#hx" x="210" y="105"/>
+        <use href="#hx" x="240" y="120"/><use href="#hx" x="270" y="105"/><use href="#hx" x="300" y="120"/>
+        <use href="#hx" x="330" y="105"/><use href="#hx" x="360" y="120"/><use href="#hx" x="390" y="105"/>
+        <use href="#hx" x="45" y="145"/><use href="#hx" x="75" y="160"/><use href="#hx" x="105" y="145"/>
+        <use href="#hx" x="165" y="145"/><use href="#hx" x="195" y="160"/><use href="#hx" x="225" y="145"/>
+        <use href="#hx" x="255" y="160"/><use href="#hx" x="285" y="145"/><use href="#hx" x="315" y="160"/>
+        <use href="#hx" x="345" y="145"/><use href="#hx" x="375" y="160"/><use href="#hx" x="405" y="145"/>
+        <use href="#hx" x="60" y="190"/><use href="#hx" x="90" y="175"/><use href="#hx" x="120" y="190"/>
+        <use href="#hx" x="150" y="175"/><use href="#hx" x="180" y="190"/><use href="#hx" x="210" y="175"/>
+        <use href="#hx" x="240" y="190"/><use href="#hx" x="270" y="175"/><use href="#hx" x="300" y="190"/>
+        <use href="#hx" x="330" y="175"/><use href="#hx" x="360" y="190"/><use href="#hx" x="390" y="175"/>
+        <use href="#hx" x="75" y="230"/><use href="#hx" x="105" y="215"/><use href="#hx" x="135" y="230"/>
+        <use href="#hx" x="165" y="215"/><use href="#hx" x="195" y="230"/><use href="#hx" x="225" y="215"/>
+        <use href="#hx" x="255" y="230"/><use href="#hx" x="285" y="215"/><use href="#hx" x="315" y="230"/>
+        <use href="#hx" x="345" y="215"/><use href="#hx" x="375" y="230"/>
+        <use href="#hx" x="60" y="260"/><use href="#hx" x="90" y="275"/><use href="#hx" x="120" y="260"/>
+        <use href="#hx" x="150" y="275"/><use href="#hx" x="180" y="260"/><use href="#hx" x="210" y="275"/>
+        <use href="#hx" x="240" y="260"/><use href="#hx" x="270" y="275"/><use href="#hx" x="300" y="260"/>
+        <use href="#hx" x="330" y="275"/><use href="#hx" x="360" y="260"/><use href="#hx" x="390" y="275"/>
+      </g>
+      <use href="#hx" x="135" y="145" fill="#f0b429"/>
+      <use href="#hx" x="135" y="145" stroke="#f0b429" stroke-width=".8" fill="none" transform="scale(1.5)" transform-origin="135 145" opacity=".35"/>
+      <text x="135" y="149" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#171719" font-weight="500">T</text>
+    </svg>
+    <div class="atm-cap">un panal es un <b>sistema de celdas</b></div>
+  </section>
+
+  <!-- 9 · system detail -->
+  <section class="panel">
+    <span class="label">09 / sistema</span>
+    <div class="center" style="justify-items:start;text-align:left">
+      <div style="width:100%">
+        <div class="sysrow">
+          <span class="pill neg">crítica</span><span class="pill warn">aviso</span>
+          <span class="pill">nota</span><span class="pill pos">en línea</span>
+          <span class="sys-cap">severidad</span>
+        </div>
+        <div class="sysrow">
+          <span class="seg"><span>24 h</span><span class="on">7 d</span><span>30 d</span></span>
+          <span class="sys-cap">segmented · línea 1px</span>
+        </div>
+        <div class="sysrow">
+          <span class="sel-demo">Temperatura</span>
+          <span class="sel-demo">Humedad</span>
+          <span class="sel-demo">Peso</span>
+          <span class="sel-demo on">Zumbido</span>
+          <span class="sys-cap">selección = hilo de miel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
